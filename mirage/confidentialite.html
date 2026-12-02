@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirage pour Android – Confidentialité / Privacy policy</title>
+<style>
+  body { font: 16px/1.6 system-ui, sans-serif; max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; color: #14122b; background: #fff; }
+  h1 { font-size: 1.7rem; margin-bottom: .2rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid #d6d2f0; padding-bottom: .2rem; }
+  nav a { margin-right: 1rem; }
+  hr { margin: 3rem 0; border: 0; border-top: 2px solid #d6d2f0; }
+  .date { color: #5a5680; }
+  @media (prefers-color-scheme: dark) { body { background: #0e0c1d; color: #ebe8ff; } h2, hr { border-color: #35305c; } a { color: #a998ff; } .date { color: #a7a2cc; } }
+</style>
+</head>
+<body>
+
+<nav><a href="#fr">Français</a><a href="#en">English</a></nav>
+
+<section id="fr" lang="fr">
+<h1>Mirage pour Android – Politique de confidentialité</h1>
+<p class="date">Dernière mise à jour : 2 décembre 2026</p>
+<p>Mirage pour Android (paquet <code>fr.marioteck.mirage</code>) est une application gratuite éditée par Mario Teck, micro-entreprise française. Elle permet à une personne de confiance de voir l'écran du téléphone, et si vous l'autorisez de le toucher, pendant une séance d'aide que vous lancez vous-même. En résumé : <strong>l'image de votre écran va directement à l'appareil de la personne à qui vous donnez votre code, et nulle part ailleurs. L'éditeur ne reçoit aucune donnée. Il n'y a ni compte, ni publicité, ni outil de mesure d'audience, ni serveur de l'éditeur.</strong></p>
+
+<h2>1. Ce qui se passe pendant une séance</h2>
+<ul>
+  <li><strong>Début</strong> : rien ne se passe tant que vous n'avez pas touché « Me faire aider », lu l'écran d'explication, touché « J'accepte » puis confirmé dans la fenêtre d'Android. Mirage affiche alors un identifiant (9 chiffres) et un code du moment (6 chiffres).</li>
+  <li><strong>Code du moment</strong> : il est valable 10 minutes, pour une seule connexion, et il est annulé après 5 essais faux. Sans lui, personne ne peut se connecter. Il n'est jamais enregistré : il disparaît à la fin de la séance, comme l'accès qu'il a ouvert.</li>
+  <li><strong>Image de l'écran</strong> : transmise en direct, chiffrée (WebRTC, DTLS-SRTP), à l'appareil qui a saisi le code, par votre réseau local ou par Tailscale si vous l'utilisez. Elle n'est ni enregistrée, ni envoyée à l'éditeur, ni à un serveur. Tout ce qui s'affiche à l'écran pendant la séance (messages, photos, mots de passe que vous tapez) est visible par la personne : fermez ce que vous ne voulez pas montrer.</li>
+  <li><strong>Pendant la séance</strong> : une notification reste affichée, Android affiche son propre voyant de partage d'écran, et le bouton « Arrêter » coupe tout aussitôt.</li>
+  <li><strong>Fin</strong> : « Arrêter » (dans l'appli, la notification ou le bandeau) ferme la liaison, oublie le code et l'accès, et éteint le service de prise en main.</li>
+</ul>
+
+<h2>2. Prise en main (service d'accessibilité)</h2>
+<p>Seulement si vous l'acceptez dans un second écran d'explication, puis l'allumez vous-même dans les réglages d'accessibilité d'Android, Mirage utilise le service d'accessibilité d'Android (API AccessibilityService) pour <strong>exécuter sur votre écran les appuis, glissements et touches Retour / Accueil</strong> que la personne fait depuis son appareil, en direct. Pendant ce temps, un bandeau jaune reste en haut de l'écran avec « Arrêter », et un rond montre où la personne pointe.</p>
+<p>Ce service <strong>ne lit pas</strong> le contenu de vos applis ni ce que vous tapez (il n'en a pas la capacité : il n'écoute aucun événement et ne lit aucune fenêtre), n'agit jamais hors d'une séance, ne change aucun réglage et ne prend aucune décision seul. Aucune donnée n'est collectée par ce service. <strong>Il s'éteint tout seul à la fin de chaque séance</strong> : il faut le rallumer soi-même pour la séance suivante.</p>
+
+<h2>3. Fichiers</h2>
+<ul>
+  <li><strong>Fichiers que vous montrez</strong> : seulement ceux que vous choisissez vous-même dans le sélecteur de fichiers d'Android (« Montrer un fichier à la personne »). La personne peut alors les télécharger sur son appareil. Mirage n'a accès à aucun autre fichier du téléphone et ne demande aucune autorisation de stockage.</li>
+  <li><strong>Fichiers reçus</strong> : ce que la personne vous envoie est rangé dans Téléchargements/Mirage. Mirage ne l'ouvre pas.</li>
+  <li><strong>Transport</strong> : les fichiers passent par la même liaison directe et chiffrée que l'image (WebRTC, DTLS), d'un appareil à l'autre, sans serveur.</li>
+</ul>
+
+<h2>4. Ce que Mirage garde sur le téléphone</h2>
+<ul>
+  <li>L'<strong>identifiant</strong> à 9 chiffres, tiré au hasard la première fois. Il sert seulement à retrouver le téléphone sur le réseau local : Mirage ne répond qu'à un appareil qui le connaît déjà, et cette réponse ne donne aucun accès.</li>
+  <li>Rien d'autre : pas d'historique des séances, pas de liste d'appareils, pas de journal sur disque.</li>
+</ul>
+
+<h2>5. Ce qui est transmis à l'appareil de la personne qui aide</h2>
+<p>Pendant la séance seulement : l'image de l'écran, le nom que vous avez donné à votre téléphone dans ses réglages (il sert de titre à la fenêtre chez la personne), et les fichiers que vous choisissez de montrer.</p>
+
+<h2>6. Vos droits</h2>
+<p>L'éditeur ne détenant aucune donnée issue de l'application, il n'y a rien à lui demander d'effacer. Pour tout effacer du téléphone, désinstallez l'application ; les fichiers reçus restent dans Téléchargements/Mirage, où vous pouvez les supprimer. Pour toute question ou pour exercer un droit prévu par le RGPD, écrivez à l'éditeur.</p>
+
+<h2>7. Modifications et contact</h2>
+<p>Cette politique peut évoluer avec l'application ; la date en haut de page indique la dernière version.</p>
+<p>Éditeur : Mario Teck, micro-entreprise (France). Contact : <a href="mailto:mario07teck@gmail.com">mario07teck@gmail.com</a></p>
+</section>
+
+<hr>
+
+<section id="en" lang="en">
+<h1>Mirage for Android – Privacy policy</h1>
+<p class="date">Last updated: December 2, 2026</p>
+<p>Mirage for Android (package <code>fr.marioteck.mirage</code>) is a free app published by Mario Teck, a French sole proprietorship. It lets a person you trust see your phone's screen, and if you allow it touch it, during a help session that you start yourself. In short: <strong>the image of your screen goes straight to the device of the person you give your code to, and nowhere else. The publisher receives no data. There is no account, no advertising, no analytics and no publisher server.</strong></p>
+
+<h2>1. What happens during a session</h2>
+<ul>
+  <li><strong>Start</strong>: nothing happens until you tap "Get help", read the explanation screen, tap "I agree" and confirm in Android's own dialog. Mirage then shows an ID (9 digits) and a one-time code (6 digits).</li>
+  <li><strong>One-time code</strong>: valid for 10 minutes, for a single connection, cancelled after 5 wrong attempts. Without it nobody can connect. It is never stored: it disappears at the end of the session, together with the access it opened.</li>
+  <li><strong>Screen image</strong>: sent live, encrypted (WebRTC, DTLS-SRTP), to the device that entered the code, over your local network or over Tailscale if you use it. It is not recorded, and not sent to the publisher or to any server. Everything displayed during the session (messages, photos, passwords you type) is visible to the person: close anything you do not want to show.</li>
+  <li><strong>During the session</strong>: a notification stays visible, Android shows its own screen-sharing indicator, and the "Stop" button ends everything at once.</li>
+  <li><strong>End</strong>: "Stop" (in the app, the notification or the banner) closes the connection, forgets the code and the access, and turns off the remote-control service.</li>
+</ul>
+
+<h2>2. Remote control (accessibility service)</h2>
+<p>Only if you accept it on a second explanation screen and then turn it on yourself in Android's accessibility settings, Mirage uses Android's accessibility service (AccessibilityService API) to <strong>perform on your screen the taps, swipes and Back / Home keys</strong> that the person makes from their device, live. Meanwhile a yellow banner stays at the top of the screen with "Stop", and a dot shows where the person is pointing.</p>
+<p>This service <strong>does not read</strong> the content of your apps or what you type (it is not able to: it listens to no events and reads no windows), never acts outside a session, changes no settings and takes no decision on its own. No data is collected through this service. <strong>It turns itself off at the end of every session</strong>: you have to turn it on again yourself for the next one.</p>
+
+<h2>3. Files</h2>
+<ul>
+  <li><strong>Files you show</strong>: only those you pick yourself in Android's file picker ("Show a file to the person"). The person can then download them to their device. Mirage has no access to any other file and asks for no storage permission.</li>
+  <li><strong>Files received</strong>: what the person sends you is saved in Downloads/Mirage. Mirage does not open it.</li>
+  <li><strong>Transport</strong>: files go over the same direct, encrypted link as the screen image (WebRTC, DTLS), from one device to the other, with no server.</li>
+</ul>
+
+<h2>4. What Mirage keeps on the phone</h2>
+<ul>
+  <li>The 9-digit <strong>ID</strong>, picked at random the first time. It is only used to find the phone on the local network: Mirage only answers a device that already knows it, and that answer grants no access.</li>
+  <li>Nothing else: no session history, no device list, no log on disk.</li>
+</ul>
+
+<h2>5. What is sent to the helper's device</h2>
+<p>During the session only: the screen image, the name you gave your phone in its settings (used as the window title on the helper's side), and the files you choose to show.</p>
+
+<h2>6. Your rights</h2>
+<p>As the publisher holds no data from the app, there is nothing to ask it to delete. To remove everything from the phone, uninstall the app; received files stay in Downloads/Mirage, where you can delete them. For any question or to exercise a GDPR right, write to the publisher.</p>
+
+<h2>7. Changes and contact</h2>
+<p>This policy may change with the app; the date at the top shows the latest version.</p>
+<p>Publisher: Mario Teck, sole proprietorship (France). Contact: <a href="mailto:mario07teck@gmail.com">mario07teck@gmail.com</a></p>
+</section>
+
+</body>
+</html>
