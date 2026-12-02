@@ -21,11 +21,11 @@
 <section id="fr" lang="fr">
 <h1>Mirage pour Android – Politique de confidentialité</h1>
 <p class="date">Dernière mise à jour : 2 décembre 2026</p>
-<p>Mirage pour Android (paquet <code>fr.marioteck.mirage</code>) est une application gratuite éditée par Mario Teck, micro-entreprise française. Elle permet à une personne de confiance de voir l'écran du téléphone, et si vous l'autorisez de le toucher, pendant une séance d'aide que vous lancez vous-même. En résumé : <strong>l'image de votre écran va directement à l'appareil de la personne à qui vous donnez votre code, et nulle part ailleurs. L'éditeur ne reçoit aucune donnée. Il n'y a ni compte, ni publicité, ni outil de mesure d'audience, ni serveur de l'éditeur.</strong></p>
+<p>Mirage pour Android (paquet <code>fr.marioteck.mirage</code>) est une application gratuite éditée par Mario Teck, micro-entreprise française. Elle permet à une personne de confiance de voir l'écran du téléphone, et si vous l'autorisez de le toucher, pendant une séance de contrôle à distance que vous lancez vous-même. En résumé : <strong>l'image de votre écran va directement à l'appareil de la personne à qui vous donnez votre code, et nulle part ailleurs. L'éditeur ne reçoit aucune donnée. Il n'y a ni compte, ni publicité, ni outil de mesure d'audience, ni serveur de l'éditeur.</strong></p>
 
 <h2>1. Ce qui se passe pendant une séance</h2>
 <ul>
-  <li><strong>Début</strong> : rien ne se passe tant que vous n'avez pas touché « Me faire aider », lu l'écran d'explication, touché « J'accepte » puis confirmé dans la fenêtre d'Android. Mirage affiche alors un identifiant (9 chiffres) et un code du moment (6 chiffres).</li>
+  <li><strong>Début</strong> : rien ne se passe tant que vous n'avez pas touché « Démarrer le contrôle à distance », lu l'écran d'explication, touché « J'accepte » puis confirmé dans la fenêtre d'Android. Mirage affiche alors un identifiant (9 chiffres) et un code du moment (6 chiffres).</li>
   <li><strong>Code du moment</strong> : il est valable 10 minutes, pour une seule connexion, et il est annulé après 5 essais faux. Sans lui, personne ne peut se connecter. Il n'est jamais enregistré : il disparaît à la fin de la séance, comme l'accès qu'il a ouvert.</li>
   <li><strong>Image de l'écran</strong> : transmise en direct, chiffrée (WebRTC, DTLS-SRTP), à l'appareil qui a saisi le code, par votre réseau local ou par Tailscale si vous l'utilisez. Elle n'est ni enregistrée, ni envoyée à l'éditeur, ni à un serveur. Tout ce qui s'affiche à l'écran pendant la séance (messages, photos, mots de passe que vous tapez) est visible par la personne : fermez ce que vous ne voulez pas montrer.</li>
   <li><strong>Pendant la séance</strong> : une notification reste affichée, Android affiche son propre voyant de partage d'écran, et le bouton « Arrêter » coupe tout aussitôt.</li>
@@ -49,7 +49,7 @@
   <li>Rien d'autre : pas d'historique des séances, pas de liste d'appareils, pas de journal sur disque.</li>
 </ul>
 
-<h2>5. Ce qui est transmis à l'appareil de la personne qui aide</h2>
+<h2>5. Ce qui est transmis à l'appareil de la personne à distance</h2>
 <p>Pendant la séance seulement : l'image de l'écran, le nom que vous avez donné à votre téléphone dans ses réglages (il sert de titre à la fenêtre chez la personne), et les fichiers que vous choisissez de montrer.</p>
 
 <h2>6. Vos droits</h2>
@@ -65,11 +65,11 @@
 <section id="en" lang="en">
 <h1>Mirage for Android – Privacy policy</h1>
 <p class="date">Last updated: December 2, 2026</p>
-<p>Mirage for Android (package <code>fr.marioteck.mirage</code>) is a free app published by Mario Teck, a French sole proprietorship. It lets a person you trust see your phone's screen, and if you allow it touch it, during a help session that you start yourself. In short: <strong>the image of your screen goes straight to the device of the person you give your code to, and nowhere else. The publisher receives no data. There is no account, no advertising, no analytics and no publisher server.</strong></p>
+<p>Mirage for Android (package <code>fr.marioteck.mirage</code>) is a free app published by Mario Teck, a French sole proprietorship. It lets a person you trust see your phone's screen, and if you allow it touch it, during a remote control session that you start yourself. In short: <strong>the image of your screen goes straight to the device of the person you give your code to, and nowhere else. The publisher receives no data. There is no account, no advertising, no analytics and no publisher server.</strong></p>
 
 <h2>1. What happens during a session</h2>
 <ul>
-  <li><strong>Start</strong>: nothing happens until you tap "Get help", read the explanation screen, tap "I agree" and confirm in Android's own dialog. Mirage then shows an ID (9 digits) and a one-time code (6 digits).</li>
+  <li><strong>Start</strong>: nothing happens until you tap "Start remote control", read the explanation screen, tap "I agree" and confirm in Android's own dialog. Mirage then shows an ID (9 digits) and a one-time code (6 digits).</li>
   <li><strong>One-time code</strong>: valid for 10 minutes, for a single connection, cancelled after 5 wrong attempts. Without it nobody can connect. It is never stored: it disappears at the end of the session, together with the access it opened.</li>
   <li><strong>Screen image</strong>: sent live, encrypted (WebRTC, DTLS-SRTP), to the device that entered the code, over your local network or over Tailscale if you use it. It is not recorded, and not sent to the publisher or to any server. Everything displayed during the session (messages, photos, passwords you type) is visible to the person: close anything you do not want to show.</li>
   <li><strong>During the session</strong>: a notification stays visible, Android shows its own screen-sharing indicator, and the "Stop" button ends everything at once.</li>
@@ -93,8 +93,8 @@
   <li>Nothing else: no session history, no device list, no log on disk.</li>
 </ul>
 
-<h2>5. What is sent to the helper's device</h2>
-<p>During the session only: the screen image, the name you gave your phone in its settings (used as the window title on the helper's side), and the files you choose to show.</p>
+<h2>5. What is sent to the remote person's device</h2>
+<p>During the session only: the screen image, the name you gave your phone in its settings (used as the window title on the remote person's side), and the files you choose to show.</p>
 
 <h2>6. Your rights</h2>
 <p>As the publisher holds no data from the app, there is nothing to ask it to delete. To remove everything from the phone, uninstall the app; received files stay in Downloads/Mirage, where you can delete them. For any question or to exercise a GDPR right, write to the publisher.</p>
