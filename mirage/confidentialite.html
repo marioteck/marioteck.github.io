@@ -20,14 +20,14 @@
 
 <section id="fr" lang="fr">
 <h1>Mirage pour Android – Politique de confidentialité</h1>
-<p class="date">Dernière mise à jour : 2 décembre 2026</p>
-<p>Mirage pour Android (paquet <code>fr.marioteck.mirage</code>) est une application gratuite éditée par Mario Teck, micro-entreprise française. Elle permet à une personne de confiance de voir l'écran du téléphone, et si vous l'autorisez de le toucher, pendant une séance de contrôle à distance que vous lancez vous-même. En résumé : <strong>l'image de votre écran va directement à l'appareil de la personne à qui vous donnez votre code, et nulle part ailleurs. L'éditeur ne reçoit aucune donnée. Il n'y a ni compte, ni publicité, ni outil de mesure d'audience, ni serveur de l'éditeur.</strong></p>
+<p class="date">Dernière mise à jour : 3 décembre 2026</p>
+<p>Mirage pour Android (paquet <code>fr.marioteck.mirage</code>) est une application gratuite éditée par Mario Teck, micro-entreprise française. Elle permet à une personne de confiance de voir l'écran du téléphone, et si vous l'autorisez de le toucher, pendant une séance de contrôle à distance que vous lancez vous-même. Elle permet aussi de contrôler depuis ce téléphone un PC ou un autre téléphone qui a Mirage. En résumé : <strong>l'image de votre écran va directement à l'appareil de la personne à qui vous donnez votre code, et nulle part ailleurs. L'éditeur ne reçoit aucune donnée. Par Internet, un service de mise en relation (Cloudflare) fait seulement passer les demandes de connexion, sans rien garder. Il n'y a ni compte, ni publicité, ni outil de mesure d'audience.</strong></p>
 
 <h2>1. Ce qui se passe pendant une séance</h2>
 <ul>
   <li><strong>Début</strong> : rien ne se passe tant que vous n'avez pas touché « Démarrer le contrôle à distance », lu l'écran d'explication, touché « J'accepte » puis confirmé dans la fenêtre d'Android. Mirage affiche alors un identifiant (9 chiffres) et un code du moment (6 chiffres).</li>
   <li><strong>Code du moment</strong> : il est valable 10 minutes, pour une seule connexion, et il est annulé après 5 essais faux. Sans lui, personne ne peut se connecter. Il n'est jamais enregistré : il disparaît à la fin de la séance, comme l'accès qu'il a ouvert.</li>
-  <li><strong>Image de l'écran</strong> : transmise en direct, chiffrée (WebRTC, DTLS-SRTP), à l'appareil qui a saisi le code, par votre réseau local ou par Tailscale si vous l'utilisez. Elle n'est ni enregistrée, ni envoyée à l'éditeur, ni à un serveur. Tout ce qui s'affiche à l'écran pendant la séance (messages, photos, mots de passe que vous tapez) est visible par la personne : fermez ce que vous ne voulez pas montrer.</li>
+  <li><strong>Image de l'écran</strong> : transmise en direct, chiffrée (WebRTC, DTLS-SRTP), à l'appareil qui a saisi le code, par votre réseau local ou par Internet, directement d'un appareil à l'autre. Elle n'est ni enregistrée, ni envoyée à l'éditeur, ni à un serveur. Tout ce qui s'affiche à l'écran pendant la séance (messages, photos, mots de passe que vous tapez) est visible par la personne : fermez ce que vous ne voulez pas montrer.</li>
   <li><strong>Pendant la séance</strong> : une notification reste affichée, Android affiche son propre voyant de partage d'écran, et le bouton « Arrêter » coupe tout aussitôt.</li>
   <li><strong>Fin</strong> : « Arrêter » (dans l'appli, la notification ou le bandeau) ferme la liaison, oublie le code et l'accès, et éteint le service de prise en main.</li>
 </ul>
@@ -45,8 +45,10 @@
 
 <h2>4. Ce que Mirage garde sur le téléphone</h2>
 <ul>
-  <li>L'<strong>identifiant</strong> à 9 chiffres, tiré au hasard la première fois. Il sert seulement à retrouver le téléphone sur le réseau local : Mirage ne répond qu'à un appareil qui le connaît déjà, et cette réponse ne donne aucun accès.</li>
-  <li>Rien d'autre : pas d'historique des séances, pas de liste d'appareils, pas de journal sur disque.</li>
+  <li>L'<strong>identifiant</strong> à 9 chiffres, tiré au hasard la première fois. Il sert seulement à retrouver le téléphone : sur le réseau local, et pendant une séance par le service de mise en relation de Mirage (Cloudflare), qui fait passer les demandes de connexion (code, établissement de la liaison) sans rien garder ni rien voir de l'image. Il ne donne aucun accès sans le code du moment.</li>
+  <li>Une <strong>clé de mise en relation</strong>, tirée au hasard, qui prouve à ce service que l'identifiant est bien celui de ce téléphone.</li>
+  <li>Quand vous contrôlez un autre appareil depuis l'appli : ses <strong>connexions récentes</strong> (identifiant, nom, laissez-passer), gardées dans l'appli seulement, pour y revenir d'un toucher.</li>
+  <li>Rien d'autre : pas d'historique des séances, pas de journal sur disque.</li>
 </ul>
 
 <h2>5. Ce qui est transmis à l'appareil de la personne à distance</h2>
@@ -64,14 +66,14 @@
 
 <section id="en" lang="en">
 <h1>Mirage for Android – Privacy policy</h1>
-<p class="date">Last updated: December 2, 2026</p>
-<p>Mirage for Android (package <code>fr.marioteck.mirage</code>) is a free app published by Mario Teck, a French sole proprietorship. It lets a person you trust see your phone's screen, and if you allow it touch it, during a remote control session that you start yourself. In short: <strong>the image of your screen goes straight to the device of the person you give your code to, and nowhere else. The publisher receives no data. There is no account, no advertising, no analytics and no publisher server.</strong></p>
+<p class="date">Last updated: December 3, 2026</p>
+<p>Mirage for Android (package <code>fr.marioteck.mirage</code>) is a free app published by Mario Teck, a French sole proprietorship. It lets a person you trust see your phone's screen, and if you allow it touch it, during a remote control session that you start yourself. It also lets you control, from this phone, a PC or another phone that has Mirage. In short: <strong>the image of your screen goes straight to the device of the person you give your code to, and nowhere else. The publisher receives no data. Over the Internet, a connection service (Cloudflare) only carries the connection requests, keeping nothing. There is no account, no advertising and no analytics.</strong></p>
 
 <h2>1. What happens during a session</h2>
 <ul>
   <li><strong>Start</strong>: nothing happens until you tap "Start remote control", read the explanation screen, tap "I agree" and confirm in Android's own dialog. Mirage then shows an ID (9 digits) and a one-time code (6 digits).</li>
   <li><strong>One-time code</strong>: valid for 10 minutes, for a single connection, cancelled after 5 wrong attempts. Without it nobody can connect. It is never stored: it disappears at the end of the session, together with the access it opened.</li>
-  <li><strong>Screen image</strong>: sent live, encrypted (WebRTC, DTLS-SRTP), to the device that entered the code, over your local network or over Tailscale if you use it. It is not recorded, and not sent to the publisher or to any server. Everything displayed during the session (messages, photos, passwords you type) is visible to the person: close anything you do not want to show.</li>
+  <li><strong>Screen image</strong>: sent live, encrypted (WebRTC, DTLS-SRTP), to the device that entered the code, over your local network or over the Internet, straight from one device to the other. It is not recorded, and not sent to the publisher or to any server. Everything displayed during the session (messages, photos, passwords you type) is visible to the person: close anything you do not want to show.</li>
   <li><strong>During the session</strong>: a notification stays visible, Android shows its own screen-sharing indicator, and the "Stop" button ends everything at once.</li>
   <li><strong>End</strong>: "Stop" (in the app, the notification or the banner) closes the connection, forgets the code and the access, and turns off the remote-control service.</li>
 </ul>
@@ -89,8 +91,10 @@
 
 <h2>4. What Mirage keeps on the phone</h2>
 <ul>
-  <li>The 9-digit <strong>ID</strong>, picked at random the first time. It is only used to find the phone on the local network: Mirage only answers a device that already knows it, and that answer grants no access.</li>
-  <li>Nothing else: no session history, no device list, no log on disk.</li>
+  <li>The 9-digit <strong>ID</strong>, picked at random the first time. It is only used to find the phone: on the local network, and during a session through Mirage's connection service (Cloudflare), which carries the connection requests (code, link setup) without keeping anything or seeing the image. It grants no access without the current code.</li>
+  <li>A random <strong>connection key</strong>, which proves to that service that the ID belongs to this phone.</li>
+  <li>When you control another device from the app: its <strong>recent connections</strong> (ID, name, access pass), kept in the app only, to come back with one tap.</li>
+  <li>Nothing else: no session history, no log on disk.</li>
 </ul>
 
 <h2>5. What is sent to the remote person's device</h2>
