@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mirage pour Android – Confidentialité / Privacy policy</title>
 <style>
-  body { font: 16px/1.6 system-ui, sans-serif; max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; color: #14122b; background: #fff; }
-  h1 { font-size: 1.7rem; margin-bottom: .2rem; }
-  h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid #d6d2f0; padding-bottom: .2rem; }
+  :root { color-scheme: light dark; --ciel1: #B9D6E1; --ciel2: #EAF4F6; --sol: #F4F8F8; --encre: #0E2530; --trait: #8FBBC8; --accent: #B02440; --soleil: #D6405C; --doux: #3E5A68; }
+  html { background: linear-gradient(var(--ciel1), var(--ciel2) 14rem, var(--sol) 14rem) no-repeat, var(--sol); }
+  body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; color: var(--encre); }
+  h1 { font: 600 2.4rem/1 Bahnschrift, "Segoe UI", sans-serif; font-stretch: 75%; margin-bottom: .2rem; padding-bottom: .5rem; border-bottom: 6px solid var(--encre); }
+  h2 { font: 600 1.45rem/1.2 Bahnschrift, "Segoe UI", sans-serif; font-stretch: 87%; margin-top: 2rem; border-bottom: 2px solid var(--trait); padding-bottom: .2rem; }
   nav a { margin-right: 1rem; }
-  hr { margin: 3rem 0; border: 0; border-top: 2px solid #d6d2f0; }
-  .date { color: #5a5680; }
-  @media (prefers-color-scheme: dark) { body { background: #0e0c1d; color: #ebe8ff; } h2, hr { border-color: #35305c; } a { color: #a998ff; } .date { color: #a7a2cc; } }
+  a { color: var(--accent); }
+  hr { margin: 3rem 0; border: 0; border-top: 8px solid var(--encre); border-image: linear-gradient(90deg, var(--soleil) 0 3rem, var(--trait) 3rem) 1; }
+  .date { color: var(--doux); }
+  @media (prefers-color-scheme: dark) { :root { --ciel1: #091620; --ciel2: #0E1B24; --sol: #0E1B24; --encre: #E8F2F4; --trait: #8FBBC8; --accent: #FF93A8; --doux: #A9C6CF; } }
 </style>
 </head>
 <body>
